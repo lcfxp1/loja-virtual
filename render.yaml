@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: vertice-store
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: WHATSAPP
+        sync: false
+      - key: DB_PATH
+        value: /var/data/loja.db
+    disk:
+      name: loja-data
+      mountPath: /var/data
+      sizeGB: 1
